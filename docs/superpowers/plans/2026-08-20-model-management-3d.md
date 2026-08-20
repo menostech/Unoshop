@@ -1882,7 +1882,7 @@ def test_bind_missing_model_404_and_binding_unchanged(client, auth_headers):
     response = client.put(
         f"/api/admin/products/{product['id']}/binding",
         headers=auth_headers,
-        json={"model_id": uuid.uuid4(), "material_ids": [m2["id"]]},
+        json={"model_id": str(uuid.uuid4()), "material_ids": [m2["id"]]},
     )
     assert response.status_code == 404
     listing = client.get("/api/admin/products", headers=auth_headers).json()
@@ -1896,7 +1896,7 @@ def test_bind_missing_material_404(client, auth_headers):
     response = client.put(
         f"/api/admin/products/{product['id']}/binding",
         headers=auth_headers,
-        json={"model_id": model["id"], "material_ids": [uuid.uuid4()]},
+        json={"model_id": model["id"], "material_ids": [str(uuid.uuid4())]},
     )
     assert response.status_code == 404
 
@@ -1973,7 +1973,6 @@ from app.schemas.product import (
     BindingIn,
     BindingOut,
     ProductCreate,
-    ProductOut,
 )
 
 router = APIRouter(prefix="/products", tags=["admin products"])
@@ -1994,7 +1993,7 @@ def _binding_out(binding: ProductModelBinding) -> BindingOut:
     )
 
 
-@router.post("", response_model=ProductOut, status_code=201)
+@router.post("", response_model=AdminProductOut, status_code=201)
 def create_product(
     payload: ProductCreate,
     db: Annotated[Session, Depends(get_db)],
@@ -2148,6 +2147,11 @@ Expected: PASS (11 passed). Run the full backend suite:
 ```
 
 Expected: PASS (all green).
+
+> **Deviation (build-time fixes, 3 plan defects):**
+> 1. `create_product` declared `response_model=ProductOut`, but the test asserts `body["binding"] is None`; only `AdminProductOut` carries `binding`. Changed the POST route to `response_model=AdminProductOut` (and dropped the now-unused `ProductOut` import).
+> 2. Test `test_bind_missing_model_404_and_binding_unchanged` sent a raw `uuid.UUID` in `json=` (httpx cannot serialize it → `TypeError` before any request). Changed to `str(uuid.uuid4())`.
+> 3. Test `test_bind_missing_material_404` sent a raw `uuid.UUID` in `json=` material_ids. Changed to `str(uuid.uuid4())`.
 
 - [ ] **Step 5: Commit**
 
