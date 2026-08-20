@@ -3,3 +3,19 @@
 /.comet/*
 !/.comet/config.yaml
 # <<< Comet managed project state <<<
+
+# >>> Backend >>>
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+backend/storage/
+backend/*.db
+.env
+# <<< Backend <<<
+
+# >>> Frontend >>>
+node_modules/
+.next/
+.env.local
+# <<< Frontend <<<
