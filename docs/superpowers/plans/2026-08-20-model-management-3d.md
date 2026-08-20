@@ -1045,20 +1045,20 @@ def ping():
 
 - [ ] **Step 4: Run the test to verify it passes**
 
-Adjust `backend/tests/test_auth.py` to hit the ping route instead of models:
+Adjust `backend/tests/test_auth.py` to hit the models route instead of a temp ping:
 
 ```python
 def test_admin_route_rejects_missing_token(client):
-    assert client.get("/api/admin/ping").status_code == 401
+    assert client.get("/api/admin/models").status_code == 401
 
 
 def test_admin_route_rejects_wrong_token(client):
-    response = client.get("/api/admin/ping", headers={"Authorization": "Bearer wrong-token"})
+    response = client.get("/api/admin/models", headers={"Authorization": "Bearer wrong-token"})
     assert response.status_code == 401
 
 
 def test_admin_route_accepts_valid_token(client, auth_headers):
-    response = client.get("/api/admin/ping", headers=auth_headers)
+    response = client.get("/api/admin/models", headers=auth_headers)
     assert response.status_code == 200
 
 
@@ -1073,6 +1073,8 @@ cd backend
 ```
 
 Expected: PASS (4 passed).
+
+> **Deviation (build-time fix):** The original T4 tests hit a temporary `/api/admin/ping` route that Task 5 removes (replacing `admin/__init__.py` with the models router) while T5's verification step runs `test_auth.py` together with `test_models_api.py`. To keep the auth tests meaningful past T5, they were repointed at the real `/api/admin/models` route (auth dependency applies there). The committed tests are what is shown above.
 
 - [ ] **Step 5: Commit**
 

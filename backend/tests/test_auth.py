@@ -1,14 +1,14 @@
 def test_admin_route_rejects_missing_token(client):
-    assert client.get("/api/admin/ping").status_code == 401
+    assert client.get("/api/admin/models").status_code == 401
 
 
 def test_admin_route_rejects_wrong_token(client):
-    response = client.get("/api/admin/ping", headers={"Authorization": "Bearer wrong-token"})
+    response = client.get("/api/admin/models", headers={"Authorization": "Bearer wrong-token"})
     assert response.status_code == 401
 
 
 def test_admin_route_accepts_valid_token(client, auth_headers):
-    response = client.get("/api/admin/ping", headers=auth_headers)
+    response = client.get("/api/admin/models", headers=auth_headers)
     assert response.status_code == 200
 
 
