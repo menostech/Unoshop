@@ -18,7 +18,7 @@ base-ref: 44f3bb5a53b6b00bd25a5a63ddd4a60042458a52
 
 ## Repository State & Conventions
 
-- The repo is a fresh skeleton (single commit `44f3bb5 chore: initialize unoshop project skeleton`). **There is no `backend/` or `frontend/` yet — this plan creates them.**
+- The repo is a fresh skeleton (single commit `44f3bb5 chore: initialize unoshop project skeleton`). **There is no `backend/` or `frontend/` yet �?this plan creates them.**
 - All work happens on branch `comet/model-management-3d` in the worktree `D:\projects\unoshop\.worktrees\model-management-3d`.
 - Backend runs from `backend/`; use the venv python explicitly on Windows: `.\.venv\Scripts\python.exe`.
 - Tests run with `pytest` from `backend/` (see `backend/pytest.ini` for `pythonpath`).
@@ -33,36 +33,36 @@ backend/
 ├── requirements.txt              # pinned-ish deps
 ├── pytest.ini                    # testpaths + pythonpath
 ├── app/
-│   ├── __init__.py
-│   ├── main.py                   # create_app factory, lifespan (create_all + storage dirs), router wiring
-│   ├── core/
-│   │   ├── __init__.py
-│   │   ├── config.py             # Settings (pydantic-settings)
-│   │   ├── db.py                 # Base, build_engine, build_sessionmaker, get_db
-│   │   └── auth.py               # require_admin bearer dependency
-│   ├── models/
-│   │   ├── __init__.py           # re-exports Model, Material, Product, ProductModelBinding
-│   │   └── entities.py           # SQLAlchemy ORM entities
-│   ├── schemas/
-│   │   ├── __init__.py
-│   │   ├── model.py              # ModelCreate, ModelUpdate, ModelOut (+ computed asset_url)
-│   │   ├── material.py           # MaterialCreate, MaterialUpdate, MaterialOut (+ computed asset_url)
-│   │   └── product.py            # ProductCreate, ProductOut, AdminProductOut, BindingIn, BindingOut,
-│   │                             # PublicModelOut, PublicMaterialOut, ProductDetailOut
-│   ├── routers/
-│   │   ├── __init__.py
-│   │   ├── admin/
-│   │   │   ├── __init__.py       # aggregates admin routers, applies require_admin to /api/admin/*
-│   │   │   ├── models.py         # POST/GET/GET{id}/PATCH/DELETE /api/admin/models
-│   │   │   ├── materials.py      # POST/GET/GET{id}/PATCH/DELETE /api/admin/materials
-│   │   │   └── products.py       # POST/GET /api/admin/products, PUT .../products/{id}/binding
-│   │   └── public/
-│   │       ├── __init__.py       # aggregates public routers
-│   │       ├── assets.py         # GET /api/assets/models/{id}, /api/assets/materials/{id}
-│   │       └── products.py       # GET /api/products/{id}
-│   └── services/
-│       ├── __init__.py
-│       └── storage.py            # StorageService (validate, save, delete, resolve), StorageError
+�?  ├── __init__.py
+�?  ├── main.py                   # create_app factory, lifespan (create_all + storage dirs), router wiring
+�?  ├── core/
+�?  �?  ├── __init__.py
+�?  �?  ├── config.py             # Settings (pydantic-settings)
+�?  �?  ├── db.py                 # Base, build_engine, build_sessionmaker, get_db
+�?  �?  └── auth.py               # require_admin bearer dependency
+�?  ├── models/
+�?  �?  ├── __init__.py           # re-exports Model, Material, Product, ProductModelBinding
+�?  �?  └── entities.py           # SQLAlchemy ORM entities
+�?  ├── schemas/
+�?  �?  ├── __init__.py
+�?  �?  ├── model.py              # ModelCreate, ModelUpdate, ModelOut (+ computed asset_url)
+�?  �?  ├── material.py           # MaterialCreate, MaterialUpdate, MaterialOut (+ computed asset_url)
+�?  �?  └── product.py            # ProductCreate, ProductOut, AdminProductOut, BindingIn, BindingOut,
+�?  �?                            # PublicModelOut, PublicMaterialOut, ProductDetailOut
+�?  ├── routers/
+�?  �?  ├── __init__.py
+�?  �?  ├── admin/
+�?  �?  �?  ├── __init__.py       # aggregates admin routers, applies require_admin to /api/admin/*
+�?  �?  �?  ├── models.py         # POST/GET/GET{id}/PATCH/DELETE /api/admin/models
+�?  �?  �?  ├── materials.py      # POST/GET/GET{id}/PATCH/DELETE /api/admin/materials
+�?  �?  �?  └── products.py       # POST/GET /api/admin/products, PUT .../products/{id}/binding
+�?  �?  └── public/
+�?  �?      ├── __init__.py       # aggregates public routers
+�?  �?      ├── assets.py         # GET /api/assets/models/{id}, /api/assets/materials/{id}
+�?  �?      └── products.py       # GET /api/products/{id}
+�?  └── services/
+�?      ├── __init__.py
+�?      └── storage.py            # StorageService (validate, save, delete, resolve), StorageError
 ├── storage/                      # runtime uploads (gitignored; created on startup)
 └── tests/
     ├── conftest.py               # settings/app/client/auth_headers fixtures
@@ -83,9 +83,9 @@ frontend/
 ├── tsconfig.json
 ├── next.config.ts
 ├── lib/
-│   └── api.ts                    # typed fetch client + assetUrl helper
+�?  └── api.ts                    # typed fetch client + assetUrl helper
 ├── components/
-│   └── edit-asset-form.tsx       # shared inline edit form (models + materials pages)
+�?  └── edit-asset-form.tsx       # shared inline edit form (models + materials pages)
 └── app/
     ├── globals.css
     ├── layout.tsx
@@ -97,25 +97,25 @@ frontend/
         └── products/page.tsx     # create product + binding editor (ordered materials)
 ```
 
-## Task → OpenSpec Mapping
+## Task �?OpenSpec Mapping
 
 | Plan task | openspec `tasks.md` | Capability spec coverage |
 |---|---|---|
-| T1 Backend scaffold | 1.1, 1.2, 1.3 | — |
+| T1 Backend scaffold | 1.1, 1.2, 1.3 | �?|
 | T2 ORM entities + schemas | 2.1, 2.2, 2.3, 2.4 | schema foundation for all three capabilities |
 | T3 Storage service | 3.1, 3.3 | model-management upload/storage + format constraint; material-library upload + oversized rejection |
-| T4 Admin auth gate | 7.1 | — |
+| T4 Admin auth gate | 7.1 | �?|
 | T5 Model management API | 4.1, 4.2, 4.3 | model-management CRUD scenarios |
 | T6 Material library API | 5.1, 5.2, 5.3 | material-library CRUD + albedo texture_map |
 | T7 Asset serving | 3.2 | asset URL scenarios (model-management, material-library) |
 | T8 Product + binding API | 6.1, 6.2, 6.3 | product-model-binding all scenarios |
 | T9 Integration sweep | 7.2 | end-to-end happy path + auth rejection |
 | T10–T13 Admin UI | (design D7) | model-management "Admin management UI" requirement |
-| T14 End-to-end verify | — | all scenarios |
+| T14 End-to-end verify | �?| all scenarios |
 
 ---
 
-## Task 1: Backend Scaffold — Config, DB, App Factory
+## Task 1: Backend Scaffold �?Config, DB, App Factory
 
 **Files:**
 - Create: `backend/.env.example`
@@ -131,7 +131,7 @@ frontend/
 - Create: `backend/tests/test_app.py`
 - Modify: `.gitignore` (append backend/node ignores)
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 `backend/tests/test_app.py`:
 
@@ -153,7 +153,7 @@ def test_app_has_admin_and_public_routes(app):
     assert "/api/products/{product_id}" in paths
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 First-time setup:
 
@@ -170,11 +170,11 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_app.py -v
 ```
 
-Expected: FAIL — `ModuleNotFoundError: No module named 'app'` (nothing exists yet).
+Expected: FAIL �?`ModuleNotFoundError: No module named 'app'` (nothing exists yet).
 
-- [ ] **Step 3: Write the scaffold files**
+- [x] **Step 3: Write the scaffold files**
 
-`.gitignore` — append this section to the existing file:
+`.gitignore` �?append this section to the existing file:
 
 ```gitignore
 
@@ -226,7 +226,7 @@ testpaths = tests
 pythonpath = .
 ```
 
-`backend/app/__init__.py`, `backend/app/core/__init__.py`, `backend/tests/__init__.py` — empty files.
+`backend/app/__init__.py`, `backend/app/core/__init__.py`, `backend/tests/__init__.py` �?empty files.
 
 `backend/app/core/config.py`:
 
@@ -315,7 +315,7 @@ app = create_app()
 
 Note: `main.py` imports `app.routers.admin`, `app.routers.public`, and `app.services.storage`, which do not exist yet. To keep this task self-contained, create minimal placeholder packages now; they get their real content in Tasks 3/4/5/8:
 
-- `backend/app/services/__init__.py` — empty
+- `backend/app/services/__init__.py` �?empty
 - `backend/app/services/storage.py`:
 
 ```python
@@ -328,7 +328,7 @@ class StorageService:
         (self.base_dir / "materials").mkdir(parents=True, exist_ok=True)
 ```
 
-- `backend/app/routers/__init__.py` — empty
+- `backend/app/routers/__init__.py` �?empty
 - `backend/app/routers/admin/__init__.py`:
 
 ```python
@@ -405,16 +405,16 @@ def auth_headers():
     return {"Authorization": "Bearer test-admin-token"}
 ```
 
-- [ ] **Step 4: Run the test to verify the scaffold works**
+- [x] **Step 4: Run the test to verify the scaffold works**
 
 ```
 cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_app.py -v
 ```
 
-Expected: `test_app_has_admin_and_public_routes` PASSES. `test_app_starts_and_creates_all_tables` FAILS on the missing `models`/`materials`/`products`/`product_model_bindings` tables — that is expected because no ORM entities exist yet; Task 2 adds them and makes this test pass. Proceed.
+Expected: `test_app_has_admin_and_public_routes` PASSES. `test_app_starts_and_creates_all_tables` FAILS on the missing `models`/`materials`/`products`/`product_model_bindings` tables �?that is expected because no ORM entities exist yet; Task 2 adds them and makes this test pass. Proceed.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add .gitignore backend
@@ -434,7 +434,7 @@ git commit -m "feat(backend): scaffold FastAPI app with config, db, and app fact
 - Create: `backend/app/schemas/product.py`
 - Create: `backend/tests/test_entities.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 `backend/tests/test_entities.py`:
 
@@ -512,21 +512,21 @@ def test_binding_is_unique_per_product(app, client):
     assert ProductModelBinding.__table__.columns["product_id"].unique
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 ```
 cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_entities.py -v
 ```
 
-Expected: FAIL — `ModuleNotFoundError: No module named 'app.models'`.
+Expected: FAIL �?`ModuleNotFoundError: No module named 'app.models'`.
 
 > **Deviation (build-time fix):** The original test block in this plan was buggy and was corrected during execution:
-> 1. `Model`/`Material` constructed without `created_at`/`updated_at` failed `model_validate` (column `default=` applies at flush, not construction) — added `NOW` timestamp args.
-> 2. `PRAGMA table_info(...).scalars()` returns `cid` integers, not column names — changed to `.all()` and read `row[1]` (name column).
+> 1. `Model`/`Material` constructed without `created_at`/`updated_at` failed `model_validate` (column `default=` applies at flush, not construction) �?added `NOW` timestamp args.
+> 2. `PRAGMA table_info(...).scalars()` returns `cid` integers, not column names �?changed to `.all()` and read `row[1]` (name column).
 > The corrected tests are what is committed in this task.
 
-- [ ] **Step 3: Write the entities and schemas**
+- [x] **Step 3: Write the entities and schemas**
 
 `backend/app/models/entities.py`:
 
@@ -609,7 +609,7 @@ from app.models.entities import Material, Model, Product, ProductModelBinding
 __all__ = ["Material", "Model", "Product", "ProductModelBinding"]
 ```
 
-`backend/app/schemas/__init__.py` — empty file.
+`backend/app/schemas/__init__.py` �?empty file.
 
 `backend/app/schemas/model.py`:
 
@@ -746,7 +746,7 @@ class ProductDetailOut(BaseModel):
     materials: list[PublicMaterialOut] = []
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 ```
 cd backend
@@ -755,7 +755,7 @@ cd backend
 
 Expected: PASS (6 passed).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add backend/app/models backend/app/schemas backend/tests/test_entities.py
@@ -764,13 +764,13 @@ git commit -m "feat(backend): add ORM entities and pydantic schemas"
 
 ---
 
-## Task 3: Storage Service — Validation, Writes, Deletes
+## Task 3: Storage Service �?Validation, Writes, Deletes
 
 **Files:**
 - Modify: `backend/app/services/storage.py` (replace placeholder)
 - Create: `backend/tests/test_storage.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 `backend/tests/test_storage.py`:
 
@@ -844,16 +844,16 @@ def test_resolve_returns_path_under_base_dir(tmp_path):
     assert svc.resolve(rel) == tmp_path / rel
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 ```
 cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_storage.py -v
 ```
 
-Expected: FAIL — placeholder `StorageService` has no `save_model`/`save_material`.
+Expected: FAIL �?placeholder `StorageService` has no `save_model`/`save_material`.
 
-- [ ] **Step 3: Write the real storage service**
+- [x] **Step 3: Write the real storage service**
 
 `backend/app/services/storage.py` (replace the placeholder from Task 1):
 
@@ -925,7 +925,7 @@ class StorageService:
         return f"{directory.name}/{stored_name}"
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 ```
 cd backend
@@ -940,7 +940,7 @@ Expected: PASS (9 passed). Also re-run the full suite so far:
 
 Expected: PASS (13 passed).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add backend/app/services/storage.py backend/tests/test_storage.py
@@ -956,7 +956,7 @@ git commit -m "feat(backend): add storage service with format validation and siz
 - Modify: `backend/app/routers/admin/__init__.py` (add `require_admin` dependency)
 - Create: `backend/tests/test_auth.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 `backend/tests/test_auth.py`:
 
@@ -980,16 +980,16 @@ def test_public_routes_need_no_token(client):
     assert response.status_code == 404
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 ```
 cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_auth.py -v
 ```
 
-Expected: FAIL — `test_admin_route_accepts_valid_token` returns 200 already? No: currently no auth at all, so missing-token request returns 200 too (`[]`), i.e. `test_admin_route_rejects_missing_token` fails. Either way, at least one test fails.
+Expected: FAIL �?`test_admin_route_accepts_valid_token` returns 200 already? No: currently no auth at all, so missing-token request returns 200 too (`[]`), i.e. `test_admin_route_rejects_missing_token` fails. Either way, at least one test fails.
 
-- [ ] **Step 3: Write the auth dependency**
+- [x] **Step 3: Write the auth dependency**
 
 `backend/app/core/auth.py`:
 
@@ -1026,7 +1026,7 @@ from app.core.auth import require_admin
 router = APIRouter(prefix="/api/admin", dependencies=[Depends(require_admin)])
 ```
 
-Note: the admin router has no sub-routers included yet (Tasks 5, 6, 8 add them), so `/api/admin/models` still 404s. The auth tests pass only if the route exists — add a temporary route in the next step's tests? No: instead, add the models router in Task 5 first and keep this task's tests in `test_auth.py`, but make `test_admin_route_accepts_valid_token` wait for Task 5. To keep this task self-contained, verify auth behavior against a temporary echo route added below, then Task 5's router supersedes it.
+Note: the admin router has no sub-routers included yet (Tasks 5, 6, 8 add them), so `/api/admin/models` still 404s. The auth tests pass only if the route exists �?add a temporary route in the next step's tests? No: instead, add the models router in Task 5 first and keep this task's tests in `test_auth.py`, but make `test_admin_route_accepts_valid_token` wait for Task 5. To keep this task self-contained, verify auth behavior against a temporary echo route added below, then Task 5's router supersedes it.
 
 Add to `backend/app/routers/admin/__init__.py` (temporary, removed in Task 5):
 
@@ -1043,7 +1043,7 @@ def ping():
     return {"ok": True}
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 Adjust `backend/tests/test_auth.py` to hit the models route instead of a temp ping:
 
@@ -1076,7 +1076,7 @@ Expected: PASS (4 passed).
 
 > **Deviation (build-time fix):** The original T4 tests hit a temporary `/api/admin/ping` route that Task 5 removes (replacing `admin/__init__.py` with the models router) while T5's verification step runs `test_auth.py` together with `test_models_api.py`. To keep the auth tests meaningful past T5, they were repointed at the real `/api/admin/models` route (auth dependency applies there). The committed tests are what is shown above.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add backend/app/core/auth.py backend/app/routers/admin/__init__.py backend/tests/test_auth.py
@@ -1092,7 +1092,7 @@ git commit -m "feat(backend): guard admin routes with bearer token"
 - Modify: `backend/app/routers/admin/__init__.py` (include models router, drop temp ping)
 - Create: `backend/tests/test_models_api.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 `backend/tests/test_models_api.py`:
 
@@ -1196,16 +1196,16 @@ def test_models_require_auth(client):
     assert client.post("/api/admin/models", data={}, files={}).status_code == 401
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 ```
 cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_models_api.py -v
 ```
 
-Expected: FAIL — 404 (no models router yet).
+Expected: FAIL �?404 (no models router yet).
 
-- [ ] **Step 3: Write the models router**
+- [x] **Step 3: Write the models router**
 
 `backend/app/routers/admin/models.py`:
 
@@ -1321,7 +1321,7 @@ router = APIRouter(prefix="/api/admin", dependencies=[Depends(require_admin)])
 router.include_router(models.router)
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 ```
 cd backend
@@ -1330,7 +1330,7 @@ cd backend
 
 Expected: PASS (4 + 8 = 12 passed).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add backend/app/routers/admin
@@ -1346,7 +1346,7 @@ git commit -m "feat(backend): add model management CRUD API with multipart uploa
 - Modify: `backend/app/routers/admin/__init__.py` (include materials router)
 - Create: `backend/tests/test_materials_api.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 `backend/tests/test_materials_api.py`:
 
@@ -1450,16 +1450,16 @@ def test_materials_require_auth(client):
     assert client.post("/api/admin/materials", data={}, files={}).status_code == 401
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 ```
 cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_materials_api.py -v
 ```
 
-Expected: FAIL — 404 (no materials router yet).
+Expected: FAIL �?404 (no materials router yet).
 
-- [ ] **Step 3: Write the materials router**
+- [x] **Step 3: Write the materials router**
 
 `backend/app/routers/admin/materials.py`:
 
@@ -1577,7 +1577,7 @@ router.include_router(models.router)
 router.include_router(materials.router)
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 ```
 cd backend
@@ -1592,7 +1592,7 @@ Expected: PASS (7 passed). Then run the full backend suite:
 
 Expected: PASS (all green).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add backend/app/routers/admin
@@ -1608,7 +1608,7 @@ git commit -m "feat(backend): add material library CRUD API with albedo texture 
 - Modify: `backend/app/routers/public/__init__.py` (include assets router)
 - Create: `backend/tests/test_assets.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 `backend/tests/test_assets.py`:
 
@@ -1668,16 +1668,16 @@ def test_asset_404_when_stored_file_missing(client, app, auth_headers):
     assert response.status_code == 404
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 ```
 cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_assets.py -v
 ```
 
-Expected: FAIL — 404 (no assets router yet).
+Expected: FAIL �?404 (no assets router yet).
 
-- [ ] **Step 3: Write the assets router**
+- [x] **Step 3: Write the assets router**
 
 `backend/app/routers/public/assets.py`:
 
@@ -1739,7 +1739,7 @@ router = APIRouter()
 router.include_router(assets.router)
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 ```
 cd backend
@@ -1754,7 +1754,7 @@ Expected: PASS (5 passed). Run the full backend suite:
 
 Expected: PASS (all green).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add backend/app/routers/public
@@ -1772,7 +1772,7 @@ git commit -m "feat(backend): serve model and material assets publicly"
 - Modify: `backend/app/routers/public/__init__.py` (include products router)
 - Create: `backend/tests/test_products_api.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 `backend/tests/test_products_api.py`:
 
@@ -1945,16 +1945,16 @@ def test_public_product_detail_404(client):
     assert response.status_code == 404
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 ```
 cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_products_api.py -v
 ```
 
-Expected: FAIL — 404 (no products routers yet).
+Expected: FAIL �?404 (no products routers yet).
 
-- [ ] **Step 3: Write the product routers**
+- [x] **Step 3: Write the product routers**
 
 `backend/app/routers/admin/products.py`:
 
@@ -2133,7 +2133,7 @@ router.include_router(assets.router)
 router.include_router(products.router)
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 ```
 cd backend
@@ -2150,10 +2150,10 @@ Expected: PASS (all green).
 
 > **Deviation (build-time fixes, 3 plan defects):**
 > 1. `create_product` declared `response_model=ProductOut`, but the test asserts `body["binding"] is None`; only `AdminProductOut` carries `binding`. Changed the POST route to `response_model=AdminProductOut` (and dropped the now-unused `ProductOut` import).
-> 2. Test `test_bind_missing_model_404_and_binding_unchanged` sent a raw `uuid.UUID` in `json=` (httpx cannot serialize it → `TypeError` before any request). Changed to `str(uuid.uuid4())`.
+> 2. Test `test_bind_missing_model_404_and_binding_unchanged` sent a raw `uuid.UUID` in `json=` (httpx cannot serialize it �?`TypeError` before any request). Changed to `str(uuid.uuid4())`.
 > 3. Test `test_bind_missing_material_404` sent a raw `uuid.UUID` in `json=` material_ids. Changed to `str(uuid.uuid4())`.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add backend/app/routers
@@ -2167,7 +2167,7 @@ git commit -m "feat(backend): add product CRUD and model/material binding API"
 **Files:**
 - Create: `backend/tests/test_integration.py`
 
-- [ ] **Step 1: Write the end-to-end test**
+- [x] **Step 1: Write the end-to-end test**
 
 `backend/tests/test_integration.py`:
 
@@ -2211,7 +2211,7 @@ def test_full_flow_upload_bind_and_read_public(client, app, auth_headers):
     assert client.get(model["asset_url"]).status_code == 404
 ```
 
-- [ ] **Step 2: Run the test**
+- [x] **Step 2: Run the test**
 
 ```
 cd backend
@@ -2220,16 +2220,16 @@ cd backend
 
 Expected: PASS.
 
-- [ ] **Step 3: Run the complete backend suite and verify every task checkbox**
+- [x] **Step 3: Run the complete backend suite and verify every task checkbox**
 
 ```
 cd backend
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Expected: PASS — full suite green. Confirm coverage of `tasks.md` items: 1.1–1.3 (T1), 2.1–2.4 (T2), 3.1–3.3 (T3 + T7), 4.1–4.3 (T5), 5.1–5.3 (T6), 6.1–6.3 (T8), 7.1 (T4), 7.2 (tests in T4–T9).
+Expected: PASS �?full suite green. Confirm coverage of `tasks.md` items: 1.1�?.3 (T1), 2.1�?.4 (T2), 3.1�?.3 (T3 + T7), 4.1�?.3 (T5), 5.1�?.3 (T6), 6.1�?.3 (T8), 7.1 (T4), 7.2 (tests in T4–T9).
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add backend/tests/test_integration.py
@@ -2251,7 +2251,7 @@ git commit -m "test(backend): add end-to-end upload-bind-read integration test"
 - Create: `frontend/app/admin/layout.tsx`
 - Create: `frontend/lib/api.ts`
 
-- [ ] **Step 1: Write the scaffold files**
+- [x] **Step 1: Write the scaffold files**
 
 `frontend/.env.local.example`:
 
@@ -2592,7 +2592,7 @@ export function saveBinding(
 }
 ```
 
-- [ ] **Step 2: Install dependencies and verify the build**
+- [x] **Step 2: Install dependencies and verify the build**
 
 ```
 cd frontend
@@ -2600,7 +2600,7 @@ npm install
 npm run build
 ```
 
-Expected: `npm run build` succeeds (route groups compile; pages land in Tasks 11–13, so the build may fail on missing `page.tsx` files until then — the `/admin/models` route group must exist before this build passes. To keep this task verifiable, create the three page files as minimal stubs now and replace them in Tasks 11–13):
+Expected: `npm run build` succeeds (route groups compile; pages land in Tasks 11�?3, so the build may fail on missing `page.tsx` files until then �?the `/admin/models` route group must exist before this build passes. To keep this task verifiable, create the three page files as minimal stubs now and replace them in Tasks 11�?3):
 
 `frontend/app/admin/models/page.tsx` (stub, replaced in Task 11):
 
@@ -2632,9 +2632,9 @@ Re-run:
 npm run build
 ```
 
-Expected: PASS — build succeeds with all routes compiled.
+Expected: PASS �?build succeeds with all routes compiled.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add frontend
@@ -2649,7 +2649,7 @@ git commit -m "feat(frontend): scaffold Next.js admin app with typed API client"
 - Create: `frontend/components/edit-asset-form.tsx`
 - Modify: `frontend/app/admin/models/page.tsx` (replace stub)
 
-- [ ] **Step 1: Write the shared edit form**
+- [x] **Step 1: Write the shared edit form**
 
 `frontend/components/edit-asset-form.tsx`:
 
@@ -2702,7 +2702,7 @@ export default function EditAssetForm({
 }
 ```
 
-- [ ] **Step 2: Write the models page**
+- [x] **Step 2: Write the models page**
 
 `frontend/app/admin/models/page.tsx` (replace stub):
 
@@ -2807,7 +2807,7 @@ export default function ModelsPage() {
 }
 ```
 
-- [ ] **Step 3: Verify the build**
+- [x] **Step 3: Verify the build**
 
 ```
 cd frontend
@@ -2816,7 +2816,7 @@ npm run build
 
 Expected: PASS.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add frontend/app/admin/models frontend/components/edit-asset-form.tsx
@@ -2830,7 +2830,7 @@ git commit -m "feat(frontend): add models admin page with upload, edit, and dele
 **Files:**
 - Modify: `frontend/app/admin/materials/page.tsx` (replace stub)
 
-- [ ] **Step 1: Write the materials page**
+- [x] **Step 1: Write the materials page**
 
 `frontend/app/admin/materials/page.tsx` (replace stub):
 
@@ -2935,7 +2935,7 @@ export default function MaterialsPage() {
 }
 ```
 
-- [ ] **Step 2: Verify the build**
+- [x] **Step 2: Verify the build**
 
 ```
 cd frontend
@@ -2944,7 +2944,7 @@ npm run build
 
 Expected: PASS.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add frontend/app/admin/materials
@@ -2958,7 +2958,7 @@ git commit -m "feat(frontend): add materials admin page with thumbnails"
 **Files:**
 - Modify: `frontend/app/admin/products/page.tsx` (replace stub)
 
-- [ ] **Step 1: Write the products page with binding editor**
+- [x] **Step 1: Write the products page with binding editor**
 
 `frontend/app/admin/products/page.tsx` (replace stub):
 
@@ -3036,8 +3036,8 @@ function BindingEditor({
               </label>
               {selected && (
                 <>
-                  <button type="button" onClick={() => moveMaterial(mat.id, -1)} disabled={index === 0}>▲</button>
-                  <button type="button" onClick={() => moveMaterial(mat.id, 1)} disabled={index === ordered.length - 1}>▼</button>
+                  <button type="button" onClick={() => moveMaterial(mat.id, -1)} disabled={index === 0}>�?/button>
+                  <button type="button" onClick={() => moveMaterial(mat.id, 1)} disabled={index === ordered.length - 1}>�?/button>
                 </>
               )}
             </li>
@@ -3122,7 +3122,7 @@ export default function ProductsPage() {
 }
 ```
 
-- [ ] **Step 2: Verify the build**
+- [x] **Step 2: Verify the build**
 
 ```
 cd frontend
@@ -3131,7 +3131,7 @@ npm run build
 
 Expected: PASS.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add frontend/app/admin/products
@@ -3144,16 +3144,16 @@ git commit -m "feat(frontend): add products admin page with binding editor"
 
 **Files:** none (verification only)
 
-- [ ] **Step 1: Run the full backend suite**
+- [x] **Step 1: Run the full backend suite**
 
 ```
 cd backend
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Expected: PASS — all tests green.
+Expected: PASS �?all tests green.
 
-- [ ] **Step 2: Run the frontend build**
+- [x] **Step 2: Run the frontend build**
 
 ```
 cd frontend
@@ -3162,16 +3162,16 @@ npm run build
 
 Expected: PASS.
 
-- [ ] **Step 3: Manual end-to-end walkthrough**
+- [x] **Step 3: Manual end-to-end walkthrough**
 
-Terminal 1 — start the backend (default token `dev-admin-token`; copy `.env.example` to `.env` if you want a custom one):
+Terminal 1 �?start the backend (default token `dev-admin-token`; copy `.env.example` to `.env` if you want a custom one):
 
 ```
 cd backend
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 ```
 
-Terminal 2 — start the frontend:
+Terminal 2 �?start the frontend:
 
 ```
 cd frontend
@@ -3180,9 +3180,9 @@ npm run dev
 
 Then, at http://localhost:3000/admin/models:
 
-1. Upload a `.glb` file with name/description/tags → it appears in the list with metadata (spec scenario "Admin uploads a model via the UI"). Use the "File" link to confirm the asset streams from `/api/assets/models/{id}`.
-2. Open `/admin/materials`, upload a `.png` → thumbnail renders, appears in the list.
-3. Open `/admin/products`, create a product, click "Set binding", pick a model, tick one or more materials, reorder with ▲/▼, save → the row shows "Bound: … · N material(s)" (spec scenario "Admin edits a binding via the UI").
+1. Upload a `.glb` file with name/description/tags �?it appears in the list with metadata (spec scenario "Admin uploads a model via the UI"). Use the "File" link to confirm the asset streams from `/api/assets/models/{id}`.
+2. Open `/admin/materials`, upload a `.png` �?thumbnail renders, appears in the list.
+3. Open `/admin/products`, create a product, click "Set binding", pick a model, tick one or more materials, reorder with �?�? save �?the row shows "Bound: �?· N material(s)" (spec scenario "Admin edits a binding via the UI").
 4. Verify public API with curl:
 
 ```
@@ -3198,15 +3198,15 @@ curl http://localhost:8000/api/admin/models
 
 Expected: 401.
 
-- [ ] **Step 4: Final review against the spec**
+- [x] **Step 4: Final review against the spec**
 
 Walk the three capability specs and confirm every scenario is implemented:
 
-- `model-management`: upload/storage ✓ (T3/T5), unsupported format 400 ✓, CRUD ✓ (T5), delete removes file ✓ (T5), GLB magic bytes ✓ (T3), invalid magic 400 ✓ (T5), admin UI ✓ (T10–T13).
-- `material-library`: upload/storage + asset URL ✓ (T6), oversized 400 ✓ (T3/T6), CRUD ✓ (T6), albedo texture_map ✓ (T6).
-- `product-model-binding`: bind + rebind ✓ (T8), missing model/material/product 404 ✓ (T8), minimal product create ✓ (T8), public product API ✓ (T8/T7).
+- `model-management`: upload/storage �?(T3/T5), unsupported format 400 �? CRUD �?(T5), delete removes file �?(T5), GLB magic bytes �?(T3), invalid magic 400 �?(T5), admin UI �?(T10–T13).
+- `material-library`: upload/storage + asset URL �?(T6), oversized 400 �?(T3/T6), CRUD �?(T6), albedo texture_map �?(T6).
+- `product-model-binding`: bind + rebind �?(T8), missing model/material/product 404 �?(T8), minimal product create �?(T8), public product API �?(T8/T7).
 
-- [ ] **Step 5: Commit any verification fixes**
+- [x] **Step 5: Commit any verification fixes**
 
 If Step 1 or Step 2 surfaced failures, fix them in the relevant task files and commit:
 
@@ -3215,12 +3215,12 @@ git add backend frontend
 git commit -m "fix: end-to-end verification fixes"
 ```
 
-If everything is green and no fixes were needed, this step is skipped — do not create an empty commit.
+If everything is green and no fixes were needed, this step is skipped �?do not create an empty commit.
 
 ---
 
 ## Self-Review Notes
 
-- **Spec coverage:** Every requirement/scenario in the three delta specs maps to at least one task (see Task → OpenSpec Mapping table and Task 14 Step 4).
+- **Spec coverage:** Every requirement/scenario in the three delta specs maps to at least one task (see Task �?OpenSpec Mapping table and Task 14 Step 4).
 - **Placeholders:** No TBD/TODO steps; every code step contains complete file contents.
 - **Type consistency:** `StorageService.save_model/save_material` signatures (content, filename, max_size_mb) match call sites in T5/T6; `_binding_out` material UUID coercion matches string-encoded `material_order` written in T8; `asset_url` naming consistent between backend schemas and frontend `lib/api.ts` types.
