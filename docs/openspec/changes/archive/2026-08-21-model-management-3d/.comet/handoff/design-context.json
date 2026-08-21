@@ -1,0 +1,16 @@
+{
+  "change": "model-management-3d",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "9da2a6693c7e52604944436a8480f2ff732c3aaa8481ec1269dde6e010a762a2",
+  "files": [
+    { "path": "docs/openspec/changes/model-management-3d/proposal.md", "sha256": "e92e9872d5f7d41f41c7075f45087e9ab115971caea912f941ed9e645be0b3d4" },
+    { "path": "docs/openspec/changes/model-management-3d/design.md", "sha256": "f23fa989f1ae72d171299b384288223bfdc4f5f2f1f34a895f9865f830a0575b" },
+    { "path": "docs/openspec/changes/model-management-3d/tasks.md", "sha256": "51d6932425ec7c6fc7a1ee822e2cb7f5adc81281e53e43c505eb9b5619e5b970" },
+    { "path": "docs/openspec/changes/model-management-3d/specs/material-library/spec.md", "sha256": "2c4949c1466ea5dc7b4bc6a614fe65ce61a638c52e36a26abb440b658ec28a6b" },
+    { "path": "docs/openspec/changes/model-management-3d/specs/model-management/spec.md", "sha256": "9b722b055571fc11ba74cba29697767e234fb61012e7ce85066a8d69c537df1a" },
+    { "path": "docs/openspec/changes/model-management-3d/specs/product-model-binding/spec.md", "sha256": "e81031a0c132cfbab05a1e0cdb37627a45426aaa2be21cb55b6ca3c55161bbcc" }
+  ]
+}

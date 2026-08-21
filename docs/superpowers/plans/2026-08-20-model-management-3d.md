@@ -2,6 +2,7 @@
 change: model-management-3d
 design-doc: docs/superpowers/specs/2026-08-20-model-management-3d-design.md
 base-ref: 44f3bb5a53b6b00bd25a5a63ddd4a60042458a52
+archived-with: 2026-08-21-model-management-3d
 ---
 
 # Model Management 3D Implementation Plan
@@ -18,7 +19,7 @@ base-ref: 44f3bb5a53b6b00bd25a5a63ddd4a60042458a52
 
 ## Repository State & Conventions
 
-- The repo is a fresh skeleton (single commit `44f3bb5 chore: initialize unoshop project skeleton`). **There is no `backend/` or `frontend/` yet â€?this plan creates them.**
+- The repo is a fresh skeleton (single commit `44f3bb5 chore: initialize unoshop project skeleton`). **There is no `backend/` or `frontend/` yet ï¿½?this plan creates them.**
 - All work happens on branch `comet/model-management-3d` in the worktree `D:\projects\unoshop\.worktrees\model-management-3d`.
 - Backend runs from `backend/`; use the venv python explicitly on Windows: `.\.venv\Scripts\python.exe`.
 - Tests run with `pytest` from `backend/` (see `backend/pytest.ini` for `pythonpath`).
@@ -33,36 +34,36 @@ backend/
 â”œâ”€â”€ requirements.txt              # pinned-ish deps
 â”œâ”€â”€ pytest.ini                    # testpaths + pythonpath
 â”œâ”€â”€ app/
-â”?  â”œâ”€â”€ __init__.py
-â”?  â”œâ”€â”€ main.py                   # create_app factory, lifespan (create_all + storage dirs), router wiring
-â”?  â”œâ”€â”€ core/
-â”?  â”?  â”œâ”€â”€ __init__.py
-â”?  â”?  â”œâ”€â”€ config.py             # Settings (pydantic-settings)
-â”?  â”?  â”œâ”€â”€ db.py                 # Base, build_engine, build_sessionmaker, get_db
-â”?  â”?  â””â”€â”€ auth.py               # require_admin bearer dependency
-â”?  â”œâ”€â”€ models/
-â”?  â”?  â”œâ”€â”€ __init__.py           # re-exports Model, Material, Product, ProductModelBinding
-â”?  â”?  â””â”€â”€ entities.py           # SQLAlchemy ORM entities
-â”?  â”œâ”€â”€ schemas/
-â”?  â”?  â”œâ”€â”€ __init__.py
-â”?  â”?  â”œâ”€â”€ model.py              # ModelCreate, ModelUpdate, ModelOut (+ computed asset_url)
-â”?  â”?  â”œâ”€â”€ material.py           # MaterialCreate, MaterialUpdate, MaterialOut (+ computed asset_url)
-â”?  â”?  â””â”€â”€ product.py            # ProductCreate, ProductOut, AdminProductOut, BindingIn, BindingOut,
-â”?  â”?                            # PublicModelOut, PublicMaterialOut, ProductDetailOut
-â”?  â”œâ”€â”€ routers/
-â”?  â”?  â”œâ”€â”€ __init__.py
-â”?  â”?  â”œâ”€â”€ admin/
-â”?  â”?  â”?  â”œâ”€â”€ __init__.py       # aggregates admin routers, applies require_admin to /api/admin/*
-â”?  â”?  â”?  â”œâ”€â”€ models.py         # POST/GET/GET{id}/PATCH/DELETE /api/admin/models
-â”?  â”?  â”?  â”œâ”€â”€ materials.py      # POST/GET/GET{id}/PATCH/DELETE /api/admin/materials
-â”?  â”?  â”?  â””â”€â”€ products.py       # POST/GET /api/admin/products, PUT .../products/{id}/binding
-â”?  â”?  â””â”€â”€ public/
-â”?  â”?      â”œâ”€â”€ __init__.py       # aggregates public routers
-â”?  â”?      â”œâ”€â”€ assets.py         # GET /api/assets/models/{id}, /api/assets/materials/{id}
-â”?  â”?      â””â”€â”€ products.py       # GET /api/products/{id}
-â”?  â””â”€â”€ services/
-â”?      â”œâ”€â”€ __init__.py
-â”?      â””â”€â”€ storage.py            # StorageService (validate, save, delete, resolve), StorageError
+ï¿½?  â”œâ”€â”€ __init__.py
+ï¿½?  â”œâ”€â”€ main.py                   # create_app factory, lifespan (create_all + storage dirs), router wiring
+ï¿½?  â”œâ”€â”€ core/
+ï¿½?  ï¿½?  â”œâ”€â”€ __init__.py
+ï¿½?  ï¿½?  â”œâ”€â”€ config.py             # Settings (pydantic-settings)
+ï¿½?  ï¿½?  â”œâ”€â”€ db.py                 # Base, build_engine, build_sessionmaker, get_db
+ï¿½?  ï¿½?  â””â”€â”€ auth.py               # require_admin bearer dependency
+ï¿½?  â”œâ”€â”€ models/
+ï¿½?  ï¿½?  â”œâ”€â”€ __init__.py           # re-exports Model, Material, Product, ProductModelBinding
+ï¿½?  ï¿½?  â””â”€â”€ entities.py           # SQLAlchemy ORM entities
+ï¿½?  â”œâ”€â”€ schemas/
+ï¿½?  ï¿½?  â”œâ”€â”€ __init__.py
+ï¿½?  ï¿½?  â”œâ”€â”€ model.py              # ModelCreate, ModelUpdate, ModelOut (+ computed asset_url)
+ï¿½?  ï¿½?  â”œâ”€â”€ material.py           # MaterialCreate, MaterialUpdate, MaterialOut (+ computed asset_url)
+ï¿½?  ï¿½?  â””â”€â”€ product.py            # ProductCreate, ProductOut, AdminProductOut, BindingIn, BindingOut,
+ï¿½?  ï¿½?                            # PublicModelOut, PublicMaterialOut, ProductDetailOut
+ï¿½?  â”œâ”€â”€ routers/
+ï¿½?  ï¿½?  â”œâ”€â”€ __init__.py
+ï¿½?  ï¿½?  â”œâ”€â”€ admin/
+ï¿½?  ï¿½?  ï¿½?  â”œâ”€â”€ __init__.py       # aggregates admin routers, applies require_admin to /api/admin/*
+ï¿½?  ï¿½?  ï¿½?  â”œâ”€â”€ models.py         # POST/GET/GET{id}/PATCH/DELETE /api/admin/models
+ï¿½?  ï¿½?  ï¿½?  â”œâ”€â”€ materials.py      # POST/GET/GET{id}/PATCH/DELETE /api/admin/materials
+ï¿½?  ï¿½?  ï¿½?  â””â”€â”€ products.py       # POST/GET /api/admin/products, PUT .../products/{id}/binding
+ï¿½?  ï¿½?  â””â”€â”€ public/
+ï¿½?  ï¿½?      â”œâ”€â”€ __init__.py       # aggregates public routers
+ï¿½?  ï¿½?      â”œâ”€â”€ assets.py         # GET /api/assets/models/{id}, /api/assets/materials/{id}
+ï¿½?  ï¿½?      â””â”€â”€ products.py       # GET /api/products/{id}
+ï¿½?  â””â”€â”€ services/
+ï¿½?      â”œâ”€â”€ __init__.py
+ï¿½?      â””â”€â”€ storage.py            # StorageService (validate, save, delete, resolve), StorageError
 â”œâ”€â”€ storage/                      # runtime uploads (gitignored; created on startup)
 â””â”€â”€ tests/
     â”œâ”€â”€ conftest.py               # settings/app/client/auth_headers fixtures
@@ -83,9 +84,9 @@ frontend/
 â”œâ”€â”€ tsconfig.json
 â”œâ”€â”€ next.config.ts
 â”œâ”€â”€ lib/
-â”?  â””â”€â”€ api.ts                    # typed fetch client + assetUrl helper
+ï¿½?  â””â”€â”€ api.ts                    # typed fetch client + assetUrl helper
 â”œâ”€â”€ components/
-â”?  â””â”€â”€ edit-asset-form.tsx       # shared inline edit form (models + materials pages)
+ï¿½?  â””â”€â”€ edit-asset-form.tsx       # shared inline edit form (models + materials pages)
 â””â”€â”€ app/
     â”œâ”€â”€ globals.css
     â”œâ”€â”€ layout.tsx
@@ -97,25 +98,25 @@ frontend/
         â””â”€â”€ products/page.tsx     # create product + binding editor (ordered materials)
 ```
 
-## Task â†?OpenSpec Mapping
+## Task ï¿½?OpenSpec Mapping
 
 | Plan task | openspec `tasks.md` | Capability spec coverage |
 |---|---|---|
-| T1 Backend scaffold | 1.1, 1.2, 1.3 | â€?|
+| T1 Backend scaffold | 1.1, 1.2, 1.3 | ï¿½?|
 | T2 ORM entities + schemas | 2.1, 2.2, 2.3, 2.4 | schema foundation for all three capabilities |
 | T3 Storage service | 3.1, 3.3 | model-management upload/storage + format constraint; material-library upload + oversized rejection |
-| T4 Admin auth gate | 7.1 | â€?|
+| T4 Admin auth gate | 7.1 | ï¿½?|
 | T5 Model management API | 4.1, 4.2, 4.3 | model-management CRUD scenarios |
 | T6 Material library API | 5.1, 5.2, 5.3 | material-library CRUD + albedo texture_map |
 | T7 Asset serving | 3.2 | asset URL scenarios (model-management, material-library) |
 | T8 Product + binding API | 6.1, 6.2, 6.3 | product-model-binding all scenarios |
 | T9 Integration sweep | 7.2 | end-to-end happy path + auth rejection |
 | T10â€“T13 Admin UI | (design D7) | model-management "Admin management UI" requirement |
-| T14 End-to-end verify | â€?| all scenarios |
+| T14 End-to-end verify | ï¿½?| all scenarios |
 
 ---
 
-## Task 1: Backend Scaffold â€?Config, DB, App Factory
+## Task 1: Backend Scaffold ï¿½?Config, DB, App Factory
 
 **Files:**
 - Create: `backend/.env.example`
@@ -170,11 +171,11 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_app.py -v
 ```
 
-Expected: FAIL â€?`ModuleNotFoundError: No module named 'app'` (nothing exists yet).
+Expected: FAIL ï¿½?`ModuleNotFoundError: No module named 'app'` (nothing exists yet).
 
 - [x] **Step 3: Write the scaffold files**
 
-`.gitignore` â€?append this section to the existing file:
+`.gitignore` ï¿½?append this section to the existing file:
 
 ```gitignore
 
@@ -226,7 +227,7 @@ testpaths = tests
 pythonpath = .
 ```
 
-`backend/app/__init__.py`, `backend/app/core/__init__.py`, `backend/tests/__init__.py` â€?empty files.
+`backend/app/__init__.py`, `backend/app/core/__init__.py`, `backend/tests/__init__.py` ï¿½?empty files.
 
 `backend/app/core/config.py`:
 
@@ -315,7 +316,7 @@ app = create_app()
 
 Note: `main.py` imports `app.routers.admin`, `app.routers.public`, and `app.services.storage`, which do not exist yet. To keep this task self-contained, create minimal placeholder packages now; they get their real content in Tasks 3/4/5/8:
 
-- `backend/app/services/__init__.py` â€?empty
+- `backend/app/services/__init__.py` ï¿½?empty
 - `backend/app/services/storage.py`:
 
 ```python
@@ -328,7 +329,7 @@ class StorageService:
         (self.base_dir / "materials").mkdir(parents=True, exist_ok=True)
 ```
 
-- `backend/app/routers/__init__.py` â€?empty
+- `backend/app/routers/__init__.py` ï¿½?empty
 - `backend/app/routers/admin/__init__.py`:
 
 ```python
@@ -412,7 +413,7 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_app.py -v
 ```
 
-Expected: `test_app_has_admin_and_public_routes` PASSES. `test_app_starts_and_creates_all_tables` FAILS on the missing `models`/`materials`/`products`/`product_model_bindings` tables â€?that is expected because no ORM entities exist yet; Task 2 adds them and makes this test pass. Proceed.
+Expected: `test_app_has_admin_and_public_routes` PASSES. `test_app_starts_and_creates_all_tables` FAILS on the missing `models`/`materials`/`products`/`product_model_bindings` tables ï¿½?that is expected because no ORM entities exist yet; Task 2 adds them and makes this test pass. Proceed.
 
 - [x] **Step 5: Commit**
 
@@ -519,11 +520,11 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_entities.py -v
 ```
 
-Expected: FAIL â€?`ModuleNotFoundError: No module named 'app.models'`.
+Expected: FAIL ï¿½?`ModuleNotFoundError: No module named 'app.models'`.
 
 > **Deviation (build-time fix):** The original test block in this plan was buggy and was corrected during execution:
-> 1. `Model`/`Material` constructed without `created_at`/`updated_at` failed `model_validate` (column `default=` applies at flush, not construction) â€?added `NOW` timestamp args.
-> 2. `PRAGMA table_info(...).scalars()` returns `cid` integers, not column names â€?changed to `.all()` and read `row[1]` (name column).
+> 1. `Model`/`Material` constructed without `created_at`/`updated_at` failed `model_validate` (column `default=` applies at flush, not construction) ï¿½?added `NOW` timestamp args.
+> 2. `PRAGMA table_info(...).scalars()` returns `cid` integers, not column names ï¿½?changed to `.all()` and read `row[1]` (name column).
 > The corrected tests are what is committed in this task.
 
 - [x] **Step 3: Write the entities and schemas**
@@ -609,7 +610,7 @@ from app.models.entities import Material, Model, Product, ProductModelBinding
 __all__ = ["Material", "Model", "Product", "ProductModelBinding"]
 ```
 
-`backend/app/schemas/__init__.py` â€?empty file.
+`backend/app/schemas/__init__.py` ï¿½?empty file.
 
 `backend/app/schemas/model.py`:
 
@@ -764,7 +765,7 @@ git commit -m "feat(backend): add ORM entities and pydantic schemas"
 
 ---
 
-## Task 3: Storage Service â€?Validation, Writes, Deletes
+## Task 3: Storage Service ï¿½?Validation, Writes, Deletes
 
 **Files:**
 - Modify: `backend/app/services/storage.py` (replace placeholder)
@@ -851,7 +852,7 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_storage.py -v
 ```
 
-Expected: FAIL â€?placeholder `StorageService` has no `save_model`/`save_material`.
+Expected: FAIL ï¿½?placeholder `StorageService` has no `save_model`/`save_material`.
 
 - [x] **Step 3: Write the real storage service**
 
@@ -987,7 +988,7 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_auth.py -v
 ```
 
-Expected: FAIL â€?`test_admin_route_accepts_valid_token` returns 200 already? No: currently no auth at all, so missing-token request returns 200 too (`[]`), i.e. `test_admin_route_rejects_missing_token` fails. Either way, at least one test fails.
+Expected: FAIL ï¿½?`test_admin_route_accepts_valid_token` returns 200 already? No: currently no auth at all, so missing-token request returns 200 too (`[]`), i.e. `test_admin_route_rejects_missing_token` fails. Either way, at least one test fails.
 
 - [x] **Step 3: Write the auth dependency**
 
@@ -1026,7 +1027,7 @@ from app.core.auth import require_admin
 router = APIRouter(prefix="/api/admin", dependencies=[Depends(require_admin)])
 ```
 
-Note: the admin router has no sub-routers included yet (Tasks 5, 6, 8 add them), so `/api/admin/models` still 404s. The auth tests pass only if the route exists â€?add a temporary route in the next step's tests? No: instead, add the models router in Task 5 first and keep this task's tests in `test_auth.py`, but make `test_admin_route_accepts_valid_token` wait for Task 5. To keep this task self-contained, verify auth behavior against a temporary echo route added below, then Task 5's router supersedes it.
+Note: the admin router has no sub-routers included yet (Tasks 5, 6, 8 add them), so `/api/admin/models` still 404s. The auth tests pass only if the route exists ï¿½?add a temporary route in the next step's tests? No: instead, add the models router in Task 5 first and keep this task's tests in `test_auth.py`, but make `test_admin_route_accepts_valid_token` wait for Task 5. To keep this task self-contained, verify auth behavior against a temporary echo route added below, then Task 5's router supersedes it.
 
 Add to `backend/app/routers/admin/__init__.py` (temporary, removed in Task 5):
 
@@ -1203,7 +1204,7 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_models_api.py -v
 ```
 
-Expected: FAIL â€?404 (no models router yet).
+Expected: FAIL ï¿½?404 (no models router yet).
 
 - [x] **Step 3: Write the models router**
 
@@ -1457,7 +1458,7 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_materials_api.py -v
 ```
 
-Expected: FAIL â€?404 (no materials router yet).
+Expected: FAIL ï¿½?404 (no materials router yet).
 
 - [x] **Step 3: Write the materials router**
 
@@ -1675,7 +1676,7 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_assets.py -v
 ```
 
-Expected: FAIL â€?404 (no assets router yet).
+Expected: FAIL ï¿½?404 (no assets router yet).
 
 - [x] **Step 3: Write the assets router**
 
@@ -1952,7 +1953,7 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest tests/test_products_api.py -v
 ```
 
-Expected: FAIL â€?404 (no products routers yet).
+Expected: FAIL ï¿½?404 (no products routers yet).
 
 - [x] **Step 3: Write the product routers**
 
@@ -2150,7 +2151,7 @@ Expected: PASS (all green).
 
 > **Deviation (build-time fixes, 3 plan defects):**
 > 1. `create_product` declared `response_model=ProductOut`, but the test asserts `body["binding"] is None`; only `AdminProductOut` carries `binding`. Changed the POST route to `response_model=AdminProductOut` (and dropped the now-unused `ProductOut` import).
-> 2. Test `test_bind_missing_model_404_and_binding_unchanged` sent a raw `uuid.UUID` in `json=` (httpx cannot serialize it â†?`TypeError` before any request). Changed to `str(uuid.uuid4())`.
+> 2. Test `test_bind_missing_model_404_and_binding_unchanged` sent a raw `uuid.UUID` in `json=` (httpx cannot serialize it ï¿½?`TypeError` before any request). Changed to `str(uuid.uuid4())`.
 > 3. Test `test_bind_missing_material_404` sent a raw `uuid.UUID` in `json=` material_ids. Changed to `str(uuid.uuid4())`.
 
 - [x] **Step 5: Commit**
@@ -2227,7 +2228,7 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Expected: PASS â€?full suite green. Confirm coverage of `tasks.md` items: 1.1â€?.3 (T1), 2.1â€?.4 (T2), 3.1â€?.3 (T3 + T7), 4.1â€?.3 (T5), 5.1â€?.3 (T6), 6.1â€?.3 (T8), 7.1 (T4), 7.2 (tests in T4â€“T9).
+Expected: PASS ï¿½?full suite green. Confirm coverage of `tasks.md` items: 1.1ï¿½?.3 (T1), 2.1ï¿½?.4 (T2), 3.1ï¿½?.3 (T3 + T7), 4.1ï¿½?.3 (T5), 5.1ï¿½?.3 (T6), 6.1ï¿½?.3 (T8), 7.1 (T4), 7.2 (tests in T4â€“T9).
 
 - [x] **Step 4: Commit**
 
@@ -2600,7 +2601,7 @@ npm install
 npm run build
 ```
 
-Expected: `npm run build` succeeds (route groups compile; pages land in Tasks 11â€?3, so the build may fail on missing `page.tsx` files until then â€?the `/admin/models` route group must exist before this build passes. To keep this task verifiable, create the three page files as minimal stubs now and replace them in Tasks 11â€?3):
+Expected: `npm run build` succeeds (route groups compile; pages land in Tasks 11ï¿½?3, so the build may fail on missing `page.tsx` files until then ï¿½?the `/admin/models` route group must exist before this build passes. To keep this task verifiable, create the three page files as minimal stubs now and replace them in Tasks 11ï¿½?3):
 
 `frontend/app/admin/models/page.tsx` (stub, replaced in Task 11):
 
@@ -2632,7 +2633,7 @@ Re-run:
 npm run build
 ```
 
-Expected: PASS â€?build succeeds with all routes compiled.
+Expected: PASS ï¿½?build succeeds with all routes compiled.
 
 - [x] **Step 3: Commit**
 
@@ -3036,8 +3037,8 @@ function BindingEditor({
               </label>
               {selected && (
                 <>
-                  <button type="button" onClick={() => moveMaterial(mat.id, -1)} disabled={index === 0}>â–?/button>
-                  <button type="button" onClick={() => moveMaterial(mat.id, 1)} disabled={index === ordered.length - 1}>â–?/button>
+                  <button type="button" onClick={() => moveMaterial(mat.id, -1)} disabled={index === 0}>ï¿½?/button>
+                  <button type="button" onClick={() => moveMaterial(mat.id, 1)} disabled={index === ordered.length - 1}>ï¿½?/button>
                 </>
               )}
             </li>
@@ -3151,7 +3152,7 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Expected: PASS â€?all tests green.
+Expected: PASS ï¿½?all tests green.
 
 - [x] **Step 2: Run the frontend build**
 
@@ -3164,14 +3165,14 @@ Expected: PASS.
 
 - [x] **Step 3: Manual end-to-end walkthrough**
 
-Terminal 1 â€?start the backend (default token `dev-admin-token`; copy `.env.example` to `.env` if you want a custom one):
+Terminal 1 ï¿½?start the backend (default token `dev-admin-token`; copy `.env.example` to `.env` if you want a custom one):
 
 ```
 cd backend
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 ```
 
-Terminal 2 â€?start the frontend:
+Terminal 2 ï¿½?start the frontend:
 
 ```
 cd frontend
@@ -3180,9 +3181,9 @@ npm run dev
 
 Then, at http://localhost:3000/admin/models:
 
-1. Upload a `.glb` file with name/description/tags â†?it appears in the list with metadata (spec scenario "Admin uploads a model via the UI"). Use the "File" link to confirm the asset streams from `/api/assets/models/{id}`.
-2. Open `/admin/materials`, upload a `.png` â†?thumbnail renders, appears in the list.
-3. Open `/admin/products`, create a product, click "Set binding", pick a model, tick one or more materials, reorder with â–?â–? save â†?the row shows "Bound: â€?Â· N material(s)" (spec scenario "Admin edits a binding via the UI").
+1. Upload a `.glb` file with name/description/tags ï¿½?it appears in the list with metadata (spec scenario "Admin uploads a model via the UI"). Use the "File" link to confirm the asset streams from `/api/assets/models/{id}`.
+2. Open `/admin/materials`, upload a `.png` ï¿½?thumbnail renders, appears in the list.
+3. Open `/admin/products`, create a product, click "Set binding", pick a model, tick one or more materials, reorder with ï¿½?ï¿½? save ï¿½?the row shows "Bound: ï¿½?Â· N material(s)" (spec scenario "Admin edits a binding via the UI").
 4. Verify public API with curl:
 
 ```
@@ -3202,9 +3203,9 @@ Expected: 401.
 
 Walk the three capability specs and confirm every scenario is implemented:
 
-- `model-management`: upload/storage âœ?(T3/T5), unsupported format 400 âœ? CRUD âœ?(T5), delete removes file âœ?(T5), GLB magic bytes âœ?(T3), invalid magic 400 âœ?(T5), admin UI âœ?(T10â€“T13).
-- `material-library`: upload/storage + asset URL âœ?(T6), oversized 400 âœ?(T3/T6), CRUD âœ?(T6), albedo texture_map âœ?(T6).
-- `product-model-binding`: bind + rebind âœ?(T8), missing model/material/product 404 âœ?(T8), minimal product create âœ?(T8), public product API âœ?(T8/T7).
+- `model-management`: upload/storage ï¿½?(T3/T5), unsupported format 400 ï¿½? CRUD ï¿½?(T5), delete removes file ï¿½?(T5), GLB magic bytes ï¿½?(T3), invalid magic 400 ï¿½?(T5), admin UI ï¿½?(T10â€“T13).
+- `material-library`: upload/storage + asset URL ï¿½?(T6), oversized 400 ï¿½?(T3/T6), CRUD ï¿½?(T6), albedo texture_map ï¿½?(T6).
+- `product-model-binding`: bind + rebind ï¿½?(T8), missing model/material/product 404 ï¿½?(T8), minimal product create ï¿½?(T8), public product API ï¿½?(T8/T7).
 
 - [x] **Step 5: Commit any verification fixes**
 
@@ -3215,12 +3216,12 @@ git add backend frontend
 git commit -m "fix: end-to-end verification fixes"
 ```
 
-If everything is green and no fixes were needed, this step is skipped â€?do not create an empty commit.
+If everything is green and no fixes were needed, this step is skipped ï¿½?do not create an empty commit.
 
 ---
 
 ## Self-Review Notes
 
-- **Spec coverage:** Every requirement/scenario in the three delta specs maps to at least one task (see Task â†?OpenSpec Mapping table and Task 14 Step 4).
+- **Spec coverage:** Every requirement/scenario in the three delta specs maps to at least one task (see Task ï¿½?OpenSpec Mapping table and Task 14 Step 4).
 - **Placeholders:** No TBD/TODO steps; every code step contains complete file contents.
 - **Type consistency:** `StorageService.save_model/save_material` signatures (content, filename, max_size_mb) match call sites in T5/T6; `_binding_out` material UUID coercion matches string-encoded `material_order` written in T8; `asset_url` naming consistent between backend schemas and frontend `lib/api.ts` types.
