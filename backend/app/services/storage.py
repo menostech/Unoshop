@@ -41,7 +41,12 @@ class StorageService:
         self.resolve(relative_path).unlink(missing_ok=True)
 
     def resolve(self, relative_path: str) -> Path:
-        return self.base_dir / relative_path
+        resolved = (self.base_dir / relative_path).resolve()
+        if resolved != self.base_dir.resolve() and self.base_dir.resolve() not in (
+            resolved.parents
+        ):
+            raise StorageError("Path escapes the storage directory")
+        return resolved
 
     def _extension(self, filename: str, allowed: set[str]) -> str:
         ext = Path(filename).suffix.lower()
