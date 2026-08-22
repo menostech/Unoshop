@@ -2,6 +2,8 @@
 comet_change: preview-rendering-3d
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-08-22-preview-rendering-3d
+status: final
 ---
 
 # Design Doc: Preview Rendering 3D (Frontend Viewer)

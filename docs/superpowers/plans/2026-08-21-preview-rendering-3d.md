@@ -1,3 +1,7 @@
+---
+archived-with: 2026-08-22-preview-rendering-3d
+status: final
+---
 # Preview Rendering 3D (Frontend Viewer) Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.

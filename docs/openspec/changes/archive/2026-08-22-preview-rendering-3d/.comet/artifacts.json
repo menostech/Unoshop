@@ -1,0 +1,9 @@
+{
+  "openspec_proposal": "docs/openspec/changes/preview-rendering-3d/proposal.md",
+  "openspec_design": "docs/openspec/changes/preview-rendering-3d/design.md",
+  "openspec_tasks": "docs/openspec/changes/preview-rendering-3d/tasks.md",
+  "openspec_delta_spec": "docs/openspec/changes/preview-rendering-3d/specs/material-switching/spec.md",
+  "handoff_context": "docs/openspec/changes/archive/2026-08-22-preview-rendering-3d/.comet/handoff/design-context.json",
+  "handoff_markdown": "docs/openspec/changes/archive/2026-08-22-preview-rendering-3d/.comet/handoff/design-context.md",
+  "archive_directory": "docs/openspec/changes/archive/2026-08-22-preview-rendering-3d"
+}
