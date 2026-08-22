@@ -13,8 +13,6 @@ export default function ModelMesh({
 }) {
   const { scene } = useGLTF(url);
 
-  // One shared PBR material overlaid on every mesh so the surface
-  // texture can be swapped in real time without reloading the GLB.
   const sharedMaterial = useMemo(
     () => new THREE.MeshStandardMaterial({ color: "#cccccc", roughness: 0.8, metalness: 0.1 }),
     []
@@ -24,16 +22,19 @@ export default function ModelMesh({
     if (!textureUrl) return null;
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin("anonymous");
-    return loader.load(textureUrl);
+    const tex = loader.load(textureUrl);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
   }, [textureUrl]);
 
-  // Apply / swap the albedo map on selection.
   useEffect(() => {
     sharedMaterial.map = texture;
     sharedMaterial.needsUpdate = true;
+    return () => {
+      if (texture) texture.dispose();
+    };
   }, [texture, sharedMaterial]);
 
-  // Override every mesh's material with the shared one after load.
   useEffect(() => {
     scene.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
@@ -42,6 +43,10 @@ export default function ModelMesh({
       }
     });
   }, [scene, sharedMaterial]);
+
+  useEffect(() => {
+    return () => sharedMaterial.dispose();
+  }, [sharedMaterial]);
 
   return <primitive object={scene} />;
 }
