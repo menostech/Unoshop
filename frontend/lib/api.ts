@@ -142,3 +142,40 @@ export function saveBinding(
     body: JSON.stringify({ model_id: modelId, material_ids: materialIds }),
   });
 }
+
+// ---- Public product detail (NO admin token) ----
+
+export type ProductDetailModel = {
+  id: string;
+  name: string;
+  asset_url: string;
+};
+
+export type ProductDetailMaterial = {
+  id: string;
+  name: string;
+  asset_url: string;
+};
+
+export type ProductDetailOut = {
+  id: string;
+  name: string;
+  model: ProductDetailModel | null;
+  materials: ProductDetailMaterial[];
+};
+
+export async function fetchProduct(id: string): Promise<ProductDetailOut> {
+  const base = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+  const res = await fetch(`${base}/api/products/${encodeURIComponent(id)}`);
+  if (!res.ok) {
+    let detail = res.statusText;
+    try {
+      const data = await res.json();
+      if (typeof data.detail === "string") detail = data.detail;
+    } catch {
+      // non-JSON error body; keep statusText
+    }
+    throw new Error(detail);
+  }
+  return res.json() as Promise<ProductDetailOut>;
+}
