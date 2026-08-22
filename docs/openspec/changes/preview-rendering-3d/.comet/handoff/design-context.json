@@ -1,0 +1,15 @@
+{
+  "change": "preview-rendering-3d",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "3dd3b997dac9b2141956eba5ba36770a284925b7183294ac5fc4c6fba4af576f",
+  "files": [
+    { "path": "docs/openspec/changes/preview-rendering-3d/proposal.md", "sha256": "1053b87a7aca3b4a944e7213423e85376c6689d80a862ad69eecfa9c8beb5de7" },
+    { "path": "docs/openspec/changes/preview-rendering-3d/design.md", "sha256": "3c38d901e1caede43d21c0b2a22232141a0b7d2ea7da7c3a6f650e5dfe2b6575" },
+    { "path": "docs/openspec/changes/preview-rendering-3d/tasks.md", "sha256": "f89647a3ef43d7e78319993ea9337fe927843ed3ac619bb1ccf05385ce0b2e6d" },
+    { "path": "docs/openspec/changes/preview-rendering-3d/specs/material-switching/spec.md", "sha256": "36c3e3fd4a3486f6758d33b227d77f0bfef556a3a7d1172f7a7bd844e4b4ee30" },
+    { "path": "docs/openspec/changes/preview-rendering-3d/specs/three-d-viewer/spec.md", "sha256": "5aaafcd59a22574541293ad8a544c30948c72a271b790bfd76b439b52087de3c" }
+  ]
+}
