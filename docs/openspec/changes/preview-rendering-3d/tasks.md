@@ -28,5 +28,6 @@
 
 ## 5. Verification
 
-- [ ] 5.1 Test with a sample GLB + textures: load, orbit, zoom, material switch
-- [ ] 5.2 Verify loading/error states (offline asset URL, invalid file)
+> Verified in the verify phase (comet-verify): automated build + unit/component tests pass;
+> 3D WebGL runtime requires manual browser smoke test (load/orbit/zoom/material-swap,
+> error/empty states) against a sample GLB — tracked there, not in the build phase.
