@@ -1,0 +1,17 @@
+{
+  "change": "mall-commerce",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "614a6a5636b96a3ab52879cf811507b7a06ce0be14fd6dcd7b0b8f69bbc535db",
+  "files": [
+    { "path": "docs/openspec/changes/mall-commerce/proposal.md", "sha256": "d8d4103656098fd58b4502dd46fc25031103a25f9a95cb838c6cf321e6632681" },
+    { "path": "docs/openspec/changes/mall-commerce/design.md", "sha256": "503350c5f8a99604e409e26bc369acca6f147af6300de672dd4b9d5e35f9b716" },
+    { "path": "docs/openspec/changes/mall-commerce/tasks.md", "sha256": "9ed92ba60d9fb02cd0fb1d9d6573762d8ba9187041d90248168bdba520efb367" },
+    { "path": "docs/openspec/changes/mall-commerce/specs/checkout-ordering/spec.md", "sha256": "baa1fdc931970e5be39f40e7af421a96b44484cc800e563569e54a08c79ff2f1" },
+    { "path": "docs/openspec/changes/mall-commerce/specs/product-catalog/spec.md", "sha256": "1dae3305d9efbcae3a819d91030e15d101419da2b25637ad88632dede1ef5378" },
+    { "path": "docs/openspec/changes/mall-commerce/specs/shopping-cart/spec.md", "sha256": "84efb84036fdcaa5acb01948eadf5236b00c09f032215fccf7c5691595d8d6dc" },
+    { "path": "docs/openspec/changes/mall-commerce/specs/user-accounts/spec.md", "sha256": "266f751ecffc7f15cf81a1ebca08fbc22dd2d463656e196596620a62083ba524" }
+  ]
+}

@@ -3,3 +3,13 @@
 /.comet/*
 !/.comet/config.yaml
 # <<< Comet managed project state <<<
+
+# >>> Project build artifacts >>>
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.next/
+.turbo/
+out/
+# <<< Project build artifacts <<<
